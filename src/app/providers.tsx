@@ -6,6 +6,9 @@ import { type State, WagmiProvider } from 'wagmi'
 
 import { getConfig } from '@/wagmi'
 import { RhinestoneProvider } from './rhinestoneProvider'
+import { AaveClient, AaveProvider } from "@aave/react";
+
+export const client = AaveClient.create();
 
 export function Providers(props: {
   children: ReactNode
@@ -18,7 +21,9 @@ export function Providers(props: {
     <WagmiProvider config={config} initialState={props.initialState}>
       <QueryClientProvider client={queryClient}>
         <RhinestoneProvider>
-          {props.children}
+          <AaveProvider client={client}>
+            {props.children}
+          </AaveProvider>
         </RhinestoneProvider>
       </QueryClientProvider>
     </WagmiProvider>

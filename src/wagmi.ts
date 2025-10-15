@@ -1,10 +1,11 @@
 import { cookieStorage, createConfig, createStorage, http } from 'wagmi'
-import { mainnet, sepolia } from 'wagmi/chains'
+import { arbitrum, base,optimism,  mainnet, polygon } from 'wagmi/chains'
 import { baseAccount, injected, walletConnect } from 'wagmi/connectors'
+
 
 export function getConfig() {
   return createConfig({
-    chains: [mainnet, sepolia],
+    chains: [mainnet, base, arbitrum, optimism, polygon],
     connectors: [
       injected(),
       baseAccount(),
@@ -16,7 +17,10 @@ export function getConfig() {
     ssr: true,
     transports: {
       [mainnet.id]: http(),
-      [sepolia.id]: http(),
+      [base.id]: http(),
+      [arbitrum.id]: http(),
+      [optimism.id]: http(),
+      [polygon.id]: http(),
     },
   })
 }
